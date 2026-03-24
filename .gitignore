@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Colab / temp
+/tmp/
+*.log
+
+# Raw data not for public upload
+data/*.csv
+data/*.xlsx
+data/*.xls
+data/*.parquet
+
+# Optional large outputs
+*.zip
