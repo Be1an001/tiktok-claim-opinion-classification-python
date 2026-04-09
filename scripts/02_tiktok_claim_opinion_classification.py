@@ -33,6 +33,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+from IPython.display import display
 from google.colab import files
 
 from sklearn.model_selection import train_test_split, GridSearchCV, RandomizedSearchCV, StratifiedKFold
@@ -161,10 +162,12 @@ display(df.head())
 df["text_length"] = df["clean_text"].str.len()
 df["word_count"] = df["clean_text"].str.split().str.len()
 
-df["like_view_rate"] = df["video_like_count"] / df["video_view_count"]
-df["share_view_rate"] = df["video_share_count"] / df["video_view_count"]
-df["download_view_rate"] = df["video_download_count"] / df["video_view_count"]
-df["comment_view_rate"] = df["video_comment_count"] / df["video_view_count"]
+safe_views = df["video_view_count"].replace(0, np.nan)
+
+df["like_view_rate"] = (df["video_like_count"] / safe_views).fillna(0)
+df["share_view_rate"] = (df["video_share_count"] / safe_views).fillna(0)
+df["download_view_rate"] = (df["video_download_count"] / safe_views).fillna(0)
+df["comment_view_rate"] = (df["video_comment_count"] / safe_views).fillna(0)
 
 df["log_views"] = np.log1p(df["video_view_count"])
 df["log_likes"] = np.log1p(df["video_like_count"])
