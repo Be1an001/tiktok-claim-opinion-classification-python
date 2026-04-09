@@ -12,10 +12,13 @@ It is not work completed for TikTok.
 - [Portfolio report (PDF)](reports/tiktok-claim-opinion-classification-portfolio-report.pdf)
 - [Executive summary image](reports/tiktok-executive-summary.png)
 - [Project walkthrough](walkthrough/project-walkthrough.md)
-- [Notebook](scripts/01_tiktok_claim_opinion_classification.ipynb)
-- [Python script](scripts/02_tiktok_claim_opinion_classification.py)
+- [Notebook](scripts/01_tiktok_claim_opinion_classification.ipynb) - primary runnable artifact
+- [Python script](scripts/02_tiktok_claim_opinion_classification.py) - exported Colab companion
 - [Data note](data/README.md)
 - [Figure gallery](outputs/README.md)
+
+This repo is notebook-first.  
+The main runnable path is the Colab notebook, and the `.py` file is kept as an exported code record of the same workflow.
 
 ## Project overview
 
@@ -40,7 +43,7 @@ In my public rewrite, I kept the course scenario but rebuilt the workflow in my 
 - Test false positives: **0**
 - Test false negatives: **10**
 
-## Selected visuals
+## Selected supporting visuals
 
 ### Class balance
 ![Class balance](outputs/figures/01_class-balance.png)
@@ -73,6 +76,9 @@ The dataset is described in this repository as a **course-provided synthetic dat
 
 I do not publicly redistribute the raw CSV in this repo.  
 Please see [data/README.md](data/README.md) for the dataset note and reproduction guidance.
+
+The current public workflow is still centered on the Colab notebook and its local upload step.  
+If you rerun it outside that setup, you would need your own copy of the dataset and would need to adapt the input step.
 
 ## Tools used
 

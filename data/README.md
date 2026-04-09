@@ -14,19 +14,22 @@ I do not publicly redistribute the raw `tiktok_dataset.csv` file in this reposit
 
 The main reason is that this dataset came from a course project setting, and I do not want to assume that public redistribution is allowed without a clear license note.
 
-## How this repo still stays reproducible
+## What the repo still shows clearly
 
 The full workflow is still shown in:
-- [Notebook](../scripts/01_tiktok_claim_opinion_classification.ipynb)
-- [Python script](../scripts/02_tiktok_claim_opinion_classification.py)
+- [Notebook](../scripts/01_tiktok_claim_opinion_classification.ipynb) - primary runnable artifact
+- [Python script](../scripts/02_tiktok_claim_opinion_classification.py) - exported companion code view
 
 Both files show the full preprocessing, feature engineering, model comparison, and evaluation steps.
 
 ## If you want to reproduce the project
 
-Use your own local copy of the course-provided dataset and update the input step in the notebook or script.
+Use your own local copy of the course-provided dataset and start from the notebook-first workflow.
 
 In my Colab version, the file is loaded from a local upload step.
+If you rerun the project in a different environment, you would need to adapt that input step.
+
+The feature engineering here also reflects the assumptions of the course scenario dataset used in the original project workflow.
 
 ## Dataset summary
 

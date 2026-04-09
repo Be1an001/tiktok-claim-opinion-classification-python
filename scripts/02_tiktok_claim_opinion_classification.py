@@ -18,8 +18,8 @@ This is a learning and portfolio project based on an educational scenario.
 It is not work completed for TikTok.
 """
 
-# Install the tree-based library used in this notebook
-!pip -q install xgboost
+# Exported Colab companion; the notebook is the primary runnable artifact.
+# Install the tree-based library in Colab before running if needed.
 
 # Import libraries and set basic notebook options
 import io

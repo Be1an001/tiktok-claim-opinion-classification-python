@@ -1,6 +1,6 @@
 # Outputs and Figure Gallery
 
-This folder keeps the selected public figures from the latest version of the project.
+This folder keeps selected preserved project figures from the latest public portfolio version.
 
 ## Figure list
 
@@ -41,5 +41,5 @@ The standalone executive summary image is stored in:
 
 ## Note
 
-These figures come from the latest public portfolio version of the project.
-They are meant to support quick review in GitHub and interview discussion.
+These figures are kept here as curated portfolio outputs for quick GitHub review and interview discussion.
+They support the public project story, but this repo does not currently document every export step into these committed file locations.
