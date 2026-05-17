@@ -1,44 +1,46 @@
 # Data Note
 
-## Dataset used in this project
+This folder documents the dataset used by the project. The raw dataset is not included in this public repository.
 
-This project uses the **TikTok course scenario dataset** from the Google Advanced Data Analytics course.
+## Dataset Used
 
-In the project files and report, the dataset is described as:
-- a **TikTok course scenario dataset**
-- a **course-provided synthetic dataset**
+The project uses the TikTok course scenario dataset from the Google Advanced Data Analytics course. In the repository documentation, it is described as a course-provided synthetic dataset.
 
-## Why the raw CSV is not included here
+This project should be read as an educational portfolio rewrite, not as analysis of real TikTok operational data.
 
-I do not publicly redistribute the raw `tiktok_dataset.csv` file in this repository.
+## Why the Raw CSV Is Not Included
 
-The main reason is that this dataset came from a course project setting, and I do not want to assume that public redistribution is allowed without a clear license note.
+The raw `tiktok_dataset.csv` file is not publicly redistributed here because it came from a course project setting, and this repository does not include a clear license allowing public redistribution.
 
-## What the repo still shows clearly
+The full workflow is still visible in:
 
-The full workflow is still shown in:
-- [Notebook](../scripts/01_tiktok_claim_opinion_classification.ipynb) - primary runnable artifact
-- [Python script](../scripts/02_tiktok_claim_opinion_classification.py) - exported companion code view
+- [Notebook](../scripts/01_tiktok_claim_opinion_classification.ipynb)
+- [Exported Python script](../scripts/02_tiktok_claim_opinion_classification.py)
 
-Both files show the full preprocessing, feature engineering, model comparison, and evaluation steps.
+## Dataset Summary
 
-## If you want to reproduce the project
+Confirmed from the notebook and project report:
 
-Use your own local copy of the course-provided dataset and start from the notebook-first workflow.
-
-In my Colab version, the file is loaded from a local upload step.
-If you rerun the project in a different environment, you would need to adapt that input step.
-
-The feature engineering here also reflects the assumptions of the course scenario dataset used in the original project workflow.
-
-## Dataset summary
-
-- Original size: 19,382 rows, 12 columns
+- Original size: 19,382 rows and 12 columns
 - Clean size used in the project: 19,084 rows
 - Missing rows dropped: 298
 - Duplicate rows found: 0
+- Target column: `claim_status`
+- Modeling target: `claim_binary`
+- Target mapping: `claim = 1`, `opinion = 0`
+- Record level: one row per video
 
-## Important note
+Main fields used in the analysis include video duration, video transcription text, account status fields, and engagement counts such as views, likes, shares, downloads, and comments.
 
-This is an educational synthetic dataset used for a course scenario.  
-This repository is a public portfolio rewrite of that scenario.
+## Reproducibility Notes
+
+To rerun the notebook, a reviewer would need their own local copy of the course-provided CSV. The current notebook uses a Colab local upload step, so running it outside Colab would require adapting the input step.
+
+The feature engineering in this project reflects the assumptions of the course scenario dataset. In a real moderation workflow, engagement counts and account-status fields would need to be checked carefully for feature timing and leakage risk.
+
+## Scope Limitations
+
+- The dataset is synthetic and educational.
+- The raw CSV is not committed to the repository.
+- The project does not confirm real TikTok stakeholder use.
+- The model results should not be treated as production moderation evidence.

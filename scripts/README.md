@@ -1,38 +1,40 @@
 # Scripts
 
-This folder keeps the main workflow files for the project.
+This folder contains the main analysis workflow files.
 
 ## Files
 
 - [01_tiktok_claim_opinion_classification.ipynb](01_tiktok_claim_opinion_classification.ipynb)  
-  Main notebook version. This is the primary runnable artifact and the easiest file to read if you want the full step-by-step workflow.
+  Main notebook version and primary project artifact.
 
 - [02_tiktok_claim_opinion_classification.py](02_tiktok_claim_opinion_classification.py)  
-  Exported Python companion from the Colab workflow. It is kept as a code record of the same project, not as a fully standalone local script.
+  Exported Python companion from the Colab notebook. It is useful for reviewing the code in plain text, but it is not intended as a fully standalone local script.
 
-## What is inside
+## Workflow Covered
 
-The workflow includes:
-- data loading
-- missing value and duplicate checks
+The notebook and script show the same main workflow:
+
+- Colab local upload of the dataset
+- schema, missing-value, duplicate, and class-balance checks
+- missing-row removal and duplicate handling
 - text cleaning
-- feature engineering
-- EDA
-- TF-IDF setup
-- Logistic Regression
-- Random Forest
-- XGBoost
-- validation comparison
-- final test evaluation
+- text-length and word-count features
+- engagement-rate and log engagement features
+- TF-IDF text features
+- Logistic Regression, Random Forest, and XGBoost model comparison
+- validation recall model selection
+- holdout test evaluation
+- confusion matrix, ROC / PR, and coefficient visuals
 
-## Suggested reading order
+## Review Notes
 
-1. [Project walkthrough](../walkthrough/project-walkthrough.md)
-2. [Notebook](01_tiktok_claim_opinion_classification.ipynb)
-3. [Portfolio report PDF](../reports/tiktok-claim-opinion-classification-portfolio-report.pdf)
+The raw CSV is not included in the repository. To rerun the notebook, use your own local copy of the course-provided dataset and follow or adapt the Colab upload step.
 
-## Note
+For a quick review, start with the root README and walkthrough, then open the notebook for the full executed workflow.
 
-The notebook is the cleaner public-facing version.  
-The main runnable path is still notebook-first and Colab-centered.  
-The `.py` file is kept here as the plain script record of the same workflow.
+Suggested reading order:
+
+1. [Root README](../README.md)
+2. [Project walkthrough](../walkthrough/project-walkthrough.md)
+3. [Notebook](01_tiktok_claim_opinion_classification.ipynb)
+4. [Portfolio report PDF](../reports/tiktok-claim-opinion-classification-portfolio-report.pdf)

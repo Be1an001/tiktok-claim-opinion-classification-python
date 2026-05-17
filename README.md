@@ -1,128 +1,208 @@
 # TikTok Claim vs. Opinion Classification (Python)
 
-This repository is my public portfolio rewrite of the Google Advanced Data Analytics TikTok scenario.
+This project rebuilds the Google Advanced Data Analytics TikTok scenario as an individual Python / Colab portfolio project.
 
-I rebuilt the project in Google Colab, cleaned the course-provided synthetic dataset, created text and engagement features, and compared three classification models for a claim vs. opinion task.
+The goal is to classify short-video records as **claim** or **opinion** so a review team could think about prioritizing content for human review. This is an educational scenario using a course-provided synthetic dataset. It is not real TikTok work, and it is not a production moderation system.
 
-This is a learning and portfolio project based on an educational scenario.  
-It is not work completed for TikTok.
+## Project Type / Status / Tools
 
-## Project links
+| Area | Details |
+| --- | --- |
+| Project type | Applied machine learning classification project |
+| Secondary focus | Exploratory analysis and model-evaluation reporting |
+| Status | Notebook-first portfolio project |
+| Main tools | Python, Google Colab, pandas, NumPy, matplotlib, seaborn, scikit-learn, XGBoost |
+| Main methods | Text cleaning, feature engineering, TF-IDF, Logistic Regression, Random Forest, XGBoost, recall-focused model selection |
 
-- [Portfolio report (PDF)](reports/tiktok-claim-opinion-classification-portfolio-report.pdf)
-- [Executive summary image](reports/tiktok-executive-summary.png)
-- [Project walkthrough](walkthrough/project-walkthrough.md)
-- [Notebook](scripts/01_tiktok_claim_opinion_classification.ipynb) - primary runnable artifact
-- [Python script](scripts/02_tiktok_claim_opinion_classification.py) - exported Colab companion
-- [Data note](data/README.md)
-- [Figure gallery](outputs/README.md)
+## Business Problem
 
-This repo is notebook-first.  
-The main runnable path is the Colab notebook, and the `.py` file is kept as an exported code record of the same workflow.
+Reported videos can arrive faster than every item can be reviewed in detail. In this scenario, the useful question is whether a model can separate claim-like videos from opinion-like videos so the review process can be prioritized.
 
-## Project overview
+The model is framed as **review-prioritization support**, not automatic content enforcement. A real moderation workflow would still need human review, policy context, monitoring, and validation on newer data.
 
-Reported videos can arrive too quickly for full manual review.  
-In this moderation scenario, the goal is to classify videos as **claim** or **opinion** so the review process can be prioritized more efficiently.
+## Project Objective
 
-In my public rewrite, I kept the course scenario but rebuilt the workflow in my own way:
-- local file upload in Colab
-- cleaned text and basic feature engineering
-- rate and log engagement features
-- TF-IDF text features
-- three-model comparison
-- validation recall as the main selection metric
-- a cleaner portfolio report and figure set
+The objective was to build a clear end-to-end classification workflow:
 
-## Main result
+- clean the synthetic course dataset
+- create text, engagement, rate, and log-based features
+- compare three classification models
+- select a model using recall for the claim class
+- evaluate the selected model on a holdout test set
+- document the results with a readable report and figure set
 
-- Champion model: **Logistic Regression**
-- Validation recall: **0.9953**
-- Test accuracy: **0.9974**
-- Test recall: **0.9948**
-- Test false positives: **0**
-- Test false negatives: **10**
+Recall was used as the main selection metric because, in this scenario, missing a real claim is treated as worse than sending some opinion videos to review.
 
-## Selected supporting visuals
+## Dataset and Scope
 
-### Class balance
+This project uses the TikTok course scenario dataset from the Google Advanced Data Analytics course. The raw CSV is not included in this repository because the dataset came from a course setting and the public redistribution permissions are not clearly documented here.
+
+Confirmed dataset summary:
+
+- Original size: 19,382 rows and 12 columns
+- Clean size used in the project: 19,084 rows
+- Missing rows dropped: 298
+- Duplicate rows found: 0
+- Target variable: `claim_status`
+- Binary target used for modeling: `claim_binary`, where `claim = 1` and `opinion = 0`
+- Main record level: one row per video
+
+Main fields used in the workflow include video duration, transcription text, verification status, author ban status, and engagement counts such as views, likes, shares, downloads, and comments.
+
+## My Role / Contribution
+
+This was an individual portfolio rewrite of a Google Advanced Data Analytics course scenario. The original scenario and synthetic dataset came from the course.
+
+In this public version, I rebuilt the workflow in Python / Colab, added text and engagement feature engineering, compared models, created static figures, and wrote the public-facing documentation and report.
+
+## Methodology
+
+The workflow follows a simple applied machine learning structure:
+
+- Loaded the dataset through a Colab local upload step
+- Checked schema, missing values, duplicates, and class balance
+- Dropped missing rows and duplicate records
+- Created the binary claim/opinion target
+- Cleaned transcription text with lowercasing and punctuation removal
+- Created `text_length` and `word_count`
+- Created engagement-rate features such as like/view and share/view rates
+- Created log-transformed engagement features
+- Built TF-IDF text features for the Logistic Regression pipeline
+- Compared Logistic Regression, Random Forest, and XGBoost
+- Used a stratified 60/20/20 train, validation, and test split
+- Selected the champion model based on validation recall
+- Checked the selected model on a holdout test set
+
+## Key Findings
+
+- The cleaned dataset stayed close to balanced between claims and opinions.
+- Claim videos tended to have longer transcription text than opinion videos.
+- Engagement features showed strong separation between the two classes in this synthetic dataset.
+- Logistic Regression had the highest validation recall in this portfolio rewrite.
+- The selected Logistic Regression model reached `0.9974` test accuracy and `0.9948` test recall on the holdout test set.
+- The final test confusion matrix showed 0 false positives and 10 false negatives.
+
+These results should be interpreted carefully because the dataset is synthetic and educational. The high performance does not prove that the model would work in a real moderation environment.
+
+## Visual Highlights
+
+### Class Balance
+
 ![Class balance](outputs/figures/01_class-balance.png)
 
-### Transcription length
-![Transcription length](outputs/figures/02_transcription-length-distribution.png)
+The target classes are close to balanced after cleaning.
 
-### Engagement boxplots
+### Engagement Patterns
+
 ![Engagement boxplots](outputs/figures/03_engagement-boxplots.png)
 
-### Status patterns by class
-![Status patterns](outputs/figures/04_status-patterns-by-class.png)
+Views, likes, shares, and downloads show strong class separation in this scenario dataset.
 
-### Validation metrics
-![Validation metrics](outputs/figures/06_validation-metrics-by-model.png)
+### Validation Metrics
 
-### Validation confusion matrices
-![Validation confusion matrices](outputs/figures/07_validation-confusion-matrices.png)
+![Validation metrics by model](outputs/figures/06_validation-metrics-by-model.png)
 
-### Final test confusion matrix
+All three models performed strongly, with Logistic Regression selected by validation recall.
+
+### Holdout Test Confusion Matrix
+
 ![Test confusion matrix](outputs/figures/08_test-confusion-matrix-logistic-regression.png)
 
-### Top coefficients
+The confusion matrix shows strong holdout performance on the synthetic course dataset, but it should not be read as production readiness.
+
+### Logistic Regression Coefficients
+
 ![Top coefficients](outputs/figures/10_top-coefficients-logistic-regression.png)
 
-## Dataset note
+The coefficient chart helps explain the trained Logistic Regression model. It should be interpreted as model behavior, not causal evidence.
 
-This project uses the **TikTok course scenario dataset** provided in the Google Advanced Data Analytics course.  
-The dataset is described in this repository as a **course-provided synthetic dataset**.
+## Model Evaluation Note
 
-I do not publicly redistribute the raw CSV in this repo.  
-Please see [data/README.md](data/README.md) for the dataset note and reproduction guidance.
+The champion model was selected using validation recall:
 
-The current public workflow is still centered on the Colab notebook and its local upload step.  
-If you rerun it outside that setup, you would need your own copy of the dataset and would need to adapt the input step.
+- Logistic Regression validation recall: `0.9953`
+- Random Forest validation recall: `0.9938`
+- XGBoost validation recall: `0.9927`
 
-## Tools used
+Final holdout test result for Logistic Regression:
 
-- Python
-- Google Colab
-- pandas
-- NumPy
-- matplotlib
-- seaborn
-- scikit-learn
-- XGBoost
-- TF-IDF
+- Accuracy: `0.9974`
+- Precision: `1.0000`
+- Recall: `0.9948`
+- F1 score: `0.9974`
+- ROC AUC: `0.9997`
+- Average precision: `0.9998`
 
-## Methods used
+The near-perfect metrics are useful for understanding the workflow, but they should be discussed with the synthetic-data context. Engagement and account-status variables may also create feature timing or leakage concerns in a real moderation workflow if those values are not available at the same decision point.
 
-- data cleaning
-- feature engineering
-- text preprocessing
-- TF-IDF vectorization
-- Logistic Regression
-- Random Forest
-- XGBoost
-- stratified train / validation / test split
-- recall-based model selection
+## Repository Structure
 
-## Contribution note
+```text
+.
+|-- README.md
+|-- data/
+|   `-- README.md
+|-- outputs/
+|   |-- README.md
+|   `-- figures/
+|-- reports/
+|   |-- tiktok-claim-opinion-classification-portfolio-report.pdf
+|   `-- tiktok-executive-summary.png
+|-- scripts/
+|   |-- 01_tiktok_claim_opinion_classification.ipynb
+|   |-- 02_tiktok_claim_opinion_classification.py
+|   `-- README.md
+|-- walkthrough/
+|   `-- project-walkthrough.md
+|-- archive/
+|   `-- original-file-name-note.md
+`-- requirements.txt
+```
 
-This is an **individual portfolio rewrite**.
+## How to Review This Project
 
-The original business scenario and synthetic dataset came from the Google ADA course.  
-The public rewrite, Colab workflow, feature engineering, model comparison, figures, and report in this repository are my own portfolio version.
+This repository is best reviewed as a notebook-first portfolio analysis.
 
-## What this project shows
+Suggested review order:
 
-- I can turn a course scenario into a cleaner portfolio project.
-- I can connect EDA, feature engineering, and model selection in one story.
-- I can keep the explanation simple enough for non-technical readers.
-- I can show strong results without overselling the dataset.
+1. Read the project overview in this README.
+2. Review the dataset note in `data/README.md`.
+3. Open the notebook in `scripts/01_tiktok_claim_opinion_classification.ipynb`.
+4. Use `scripts/02_tiktok_claim_opinion_classification.py` as a plain-code companion.
+5. Review the saved figures in `outputs/figures/`.
+6. Read the portfolio report in `reports/tiktok-claim-opinion-classification-portfolio-report.pdf`.
 
-## Limitation
+The raw CSV is not committed. To rerun the workflow, you would need your own copy of the course-provided dataset and would need to use or adapt the Colab local upload step. The dependency list in `requirements.txt` is intentionally simple and does not pin package versions.
 
-The performance is very strong on this dataset, but this is still a structured synthetic educational dataset.  
-I would treat this as a strong learning case, not as proof of production readiness.
+## Limitations
 
-## Reference
+- The dataset is synthetic and course-provided.
+- The raw dataset is not included in the repository.
+- This is not real TikTok work and does not show real stakeholder adoption.
+- The model is not a production moderation system.
+- The model should be treated as review-prioritization support, not automatic enforcement.
+- Very high model performance should be interpreted carefully because the dataset is educational.
+- Engagement and status features may need feature-timing and leakage review in a real workflow.
+- No SQL, dashboard, Streamlit app, GenAI component, deployment pipeline, or MLOps workflow is included.
 
-This project is based on the Google Advanced Data Analytics TikTok scenario and rewritten for my own public portfolio use.
+## Future Improvements
+
+- Add a clearer data dictionary for the expected CSV schema.
+- Add a small reproducibility note for running the notebook outside Colab.
+- Add threshold analysis to show how recall and false positives change.
+- Review possible leakage from engagement and account-status fields.
+- Add a short false-negative review section if row-level data is available.
+- Improve selected chart captions and value labels.
+
+## Related Files
+
+- [Notebook](scripts/01_tiktok_claim_opinion_classification.ipynb)
+- [Exported Python script](scripts/02_tiktok_claim_opinion_classification.py)
+- [Scripts README](scripts/README.md)
+- [Data note](data/README.md)
+- [Project walkthrough](walkthrough/project-walkthrough.md)
+- [Figure gallery](outputs/README.md)
+- [Portfolio report PDF](reports/tiktok-claim-opinion-classification-portfolio-report.pdf)
+- [Executive summary image](reports/tiktok-executive-summary.png)
+- [Requirements file](requirements.txt)
+- [Original file name note](archive/original-file-name-note.md)
